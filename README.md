@@ -10,8 +10,9 @@ reports no updates.
 
 ## Publishing a release
 
-1. Upload the zip somewhere with a direct download link. GitHub release assets stop at 2 GiB and a GMS zip is
-   about 3 GB, so use SourceForge or similar.
+1. Upload the zip, the boot images and `SHA256SUMS` as a release of this repo, tagged `axion-<version>-<date>`.
+   GitHub release assets must be under 2 GiB; the GMS zip is about 1.9 GiB, so check its size every month and
+   move to another host, such as SourceForge, before it reaches the limit.
 2. Generate the entry on the build machine and commit it here as `OTA/GMS/spes.json`:
    `scripts/make-ota-json.sh <zip> <download-url>` (from axion_manifest_spes).
 3. Add the release notes to the top of `changelog.md`, then push.
